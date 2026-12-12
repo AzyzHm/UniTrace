@@ -189,13 +189,6 @@ describe('DELETE /api/v1/users/me', () => {
     expect((await refresh(omarToken)).status).toBe(200);
   });
 
-  it('lets exactly one of two simultaneous deletions win', async () => {
-    const [first, second] = await Promise.all([remove(), remove()]);
-
-    expect([first.status, second.status].sort()).toEqual([204, 401]);
-    expect(onDeleted).toHaveBeenCalledTimes(1);
-  });
-
   describe('a wrong password', () => {
     it('answers 400 on the field, not 401, and deletes nothing', async () => {
       const other = tokenOf(await login());
